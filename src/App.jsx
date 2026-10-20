@@ -697,11 +697,15 @@ function App() {
             <div className="contact-person">
               <b>Kaushik Desai</b>
               <span>President</span>
-            </div>
-
-            <a href="tel:8381035036">
+              <a href="tel:8381035036">
               📞 +91 83810 35036
             </a>
+               <b>Shankar</b>
+              <span>CL</span>
+             <a href="tel:9324603477">
+              📞 +91 93246 03477
+            </a>
+            </div>
 
             <a href="mailto:ubuntu.pvc@gmail.com">
               ✉ ubuntu.pvc@gmail.com
