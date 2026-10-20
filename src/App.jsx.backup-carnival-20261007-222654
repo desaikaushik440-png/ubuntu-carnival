@@ -1,0 +1,742 @@
+import { useEffect, useState } from "react";
+import "./App.css";
+import { events, categories } from "./data/events";
+
+function Countdown() {
+  const target = new Date("2026-12-11T09:00:00+05:30").getTime();
+
+  const getTime = () => {
+    const difference = target - Date.now();
+
+    if (difference <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    return {
+      days: Math.floor(difference / 86400000),
+      hours: Math.floor((difference / 3600000) % 24),
+      minutes: Math.floor((difference / 60000) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
+  };
+
+  const [time, setTime] = useState(getTime());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(getTime());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const format = (value) => String(value).padStart(2, "0");
+
+  return (
+    <div className="countdown">
+      <div className="countdown-title">
+        THE CARNIVAL BEGINS IN
+      </div>
+
+      <div className="countdown-grid">
+        <div className="countdown-item">
+          <strong>{format(time.days)}</strong>
+          <span>DAYS</span>
+        </div>
+
+        <b>:</b>
+
+        <div className="countdown-item">
+          <strong>{format(time.hours)}</strong>
+          <span>HOURS</span>
+        </div>
+
+        <b>:</b>
+
+        <div className="countdown-item">
+          <strong>{format(time.minutes)}</strong>
+          <span>MINUTES</span>
+        </div>
+
+        <b>:</b>
+
+        <div className="countdown-item">
+          <strong>{format(time.seconds)}</strong>
+          <span>SECONDS</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EventCard({ event }) {
+  return (
+    <article className="event-card">
+
+      <div className="event-number">
+        {String(event.day).padStart(2, "0")}
+      </div>
+
+      <div className="event-card-top">
+        <span className="event-icon">
+          {event.icon}
+        </span>
+
+        <span className="event-category">
+          {event.categoryName}
+        </span>
+      </div>
+
+      <h3>{event.name}</h3>
+
+      <p className="event-subtitle">
+        {event.subtitle}
+      </p>
+
+      <div className="event-details">
+
+        <div>
+          <small>ENTRY</small>
+          <strong>{event.price}</strong>
+        </div>
+
+        <div>
+          <small>TYPE</small>
+          <strong>{event.type}</strong>
+        </div>
+
+      </div>
+
+      <a href="#register" className="event-register">
+        REGISTER →
+      </a>
+
+    </article>
+  );
+}
+
+function App() {
+
+  const [selectedDay, setSelectedDay] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const filteredEvents = events.filter((event) => {
+
+    const dayMatch =
+      selectedDay === "all" ||
+      event.day === Number(selectedDay);
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      event.category === selectedCategory;
+
+    return dayMatch && categoryMatch;
+  });
+
+  return (
+    <div className="app">
+
+      {/* TOP BAR */}
+
+      <div className="top-strip">
+        <span>🎪 UBUNTU 2026</span>
+        <span>THE CARNIVAL IS COMING</span>
+        <span>🎟 REGISTRATIONS OPEN SOON</span>
+      </div>
+
+      {/* NAVBAR */}
+
+      <nav className="navbar">
+
+        <a href="#home" className="navbar-brand">
+
+          <img
+            src="/images/ubuntu-logo.png"
+            alt="Ubuntu"
+          />
+
+          <div>
+            <strong>UBUNTU</strong>
+            <small>CAMPUS CARNIVAL 2026</small>
+          </div>
+
+        </a>
+
+        <div className="nav-links">
+          <a href="#home">HOME</a>
+          <a href="#about">ABOUT</a>
+          <a href="#events">EVENTS</a>
+          <a href="#team">TEAM</a>
+          <a href="#contact">CONTACT</a>
+        </div>
+
+        <a href="#events" className="nav-button">
+          EXPLORE EVENTS
+        </a>
+
+      </nav>
+
+      {/* HERO */}
+
+      <section className="hero" id="home">
+
+        <div className="hero-bg"></div>
+
+        {/* THEATRICAL CURTAINS */}
+        <div className="mega-curtain mega-curtain-left"></div>
+        <div className="mega-curtain mega-curtain-right"></div>
+
+        {/* TOP CARNIVAL LIGHTS */}
+        <div className="hero-light-string hero-light-left">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+        </div>
+
+        <div className="hero-light-string hero-light-right">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+        </div>
+
+        {/* BUNTING */}
+        <div className="hero-bunting hero-bunting-left">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span>
+        </div>
+
+        <div className="hero-bunting hero-bunting-right">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span>
+        </div>
+
+        {/* LEFT BALLOONS */}
+        <div className="premium-balloon balloon-a"></div>
+        <div className="premium-balloon balloon-b"></div>
+        <div className="premium-balloon balloon-c"></div>
+
+        {/* RIGHT BALLOONS */}
+        <div className="premium-balloon balloon-d"></div>
+        <div className="premium-balloon balloon-e"></div>
+        <div className="premium-balloon balloon-f"></div>
+
+        {/* FLOATING CONFETTI */}
+        <div className="confetti confetti-1">◆</div>
+        <div className="confetti confetti-2">✦</div>
+        <div className="confetti confetti-3">◆</div>
+        <div className="confetti confetti-4">✦</div>
+        <div className="confetti confetti-5">◆</div>
+        <div className="confetti confetti-6">✦</div>
+        <div className="confetti confetti-7">◆</div>
+        <div className="confetti confetti-8">✦</div>
+
+        {/* LEFT SIGNBOARD */}
+        <div className="hero-sign hero-sign-left">
+
+          <div className="sign-post"></div>
+
+          <div className="sign-panel">
+            <strong>CARNIVAL</strong>
+
+            <span>MUSIC</span>
+            <span>DANCE</span>
+            <span>ART</span>
+            <span>LITERATURE</span>
+            <span>SPORTS</span>
+            <span>FUN</span>
+          </div>
+
+        </div>
+
+        {/* RIGHT SIGNBOARD */}
+        <div className="hero-sign hero-sign-right">
+
+          <div className="sign-post"></div>
+
+          <div className="sign-panel">
+            <strong>CARNIVAL</strong>
+
+            <span>GAMES</span>
+            <span>FOOD</span>
+            <span>PERFORMANCES</span>
+            <span>& MORE!</span>
+          </div>
+
+        </div>
+
+        {/* TRUMPETS */}
+        <div className="hero-trumpet trumpet-one">🎺</div>
+        <div className="hero-trumpet trumpet-two">🎺</div>
+
+        {/* FERRIS WHEEL */}
+        <div className="hero-ferris">
+
+          <div className="ferris-ring"></div>
+          <div className="ferris-inner"></div>
+
+          <span className="ferris-spoke s1"></span>
+          <span className="ferris-spoke s2"></span>
+          <span className="ferris-spoke s3"></span>
+          <span className="ferris-spoke s4"></span>
+          <span className="ferris-spoke s5"></span>
+          <span className="ferris-spoke s6"></span>
+          <span className="ferris-spoke s7"></span>
+          <span className="ferris-spoke s8"></span>
+
+          <i className="ferris-bulb b1"></i>
+          <i className="ferris-bulb b2"></i>
+          <i className="ferris-bulb b3"></i>
+          <i className="ferris-bulb b4"></i>
+          <i className="ferris-bulb b5"></i>
+          <i className="ferris-bulb b6"></i>
+          <i className="ferris-bulb b7"></i>
+          <i className="ferris-bulb b8"></i>
+
+          <div className="ferris-hub"></div>
+
+          <div className="ferris-leg leg-left"></div>
+          <div className="ferris-leg leg-right"></div>
+
+        </div>
+
+        {/* MAIN CONTENT */}
+        <div className="reference-hero-content">
+
+          {/* GOLD PRESENTS RIBBON */}
+          <div className="presents-ribbon">
+
+            <div className="ribbon-tail ribbon-tail-left"></div>
+
+            <div className="ribbon-main">
+              PATKAR VARDE COLLEGE PRESENTS
+            </div>
+
+            <div className="ribbon-tail ribbon-tail-right"></div>
+
+          </div>
+
+          {/* MAIN TITLE */}
+          <h1 className="reference-title">
+
+            <span className="welcome-line">
+              WELCOME TO THE
+            </span>
+
+            <span className="carnival-word">
+              CARNIVAL
+            </span>
+
+          </h1>
+
+          {/* PARCHMENT DESCRIPTION */}
+          <div className="parchment">
+
+            <p>
+              Where every moment is a spectacle,
+              <br />
+              every talent gets the spotlight.
+            </p>
+
+          </div>
+
+          {/* DATE */}
+          <div className="reference-date">
+
+            <div className="date-line"></div>
+
+            <div className="date-content">
+              <small>THE GRAND CARNIVAL</small>
+              <strong>11 — 12 DECEMBER 2026</strong>
+            </div>
+
+            <div className="date-line"></div>
+
+          </div>
+
+          {/* COUNTDOWN */}
+          <Countdown />
+
+          {/* BUTTONS */}
+          <div className="reference-actions">
+
+            <a href="#events" className="reference-primary">
+              🎟 &nbsp; EXPLORE EVENTS
+            </a>
+
+            <a href="#about" className="reference-secondary">
+              DISCOVER UBUNTU →
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* BOTTOM CIRCUS TENTS */}
+        <div className="bottom-tent tent-left">
+          <span></span><span></span><span></span><span></span>
+          <div className="tent-top"></div>
+        </div>
+
+        <div className="bottom-tent tent-right">
+          <span></span><span></span><span></span><span></span>
+          <div className="tent-top"></div>
+        </div>
+
+        {/* SCROLL */}
+        <div className="reference-scroll">
+          <span>SCROLL TO ENTER</span>
+          <b>⌄</b>
+        </div>
+
+      </section>
+
+      {/* STATS */}
+
+      <section className="stats">
+
+        <div>
+          <strong>{events.length}</strong>
+          <span>EVENTS</span>
+        </div>
+
+        <div>
+          <strong>500+</strong>
+          <span>PARTICIPANTS</span>
+        </div>
+
+        <div>
+          <strong>2</strong>
+          <span>CARNIVAL DAYS</span>
+        </div>
+
+        <div>
+          <strong>∞</strong>
+          <span>MEMORIES</span>
+        </div>
+
+      </section>
+
+      {/* ABOUT */}
+
+      <section className="section about" id="about">
+
+        <div className="section-label">
+          01 — ABOUT UBUNTU
+        </div>
+
+        <div className="about-grid">
+
+          <h2>
+            Step right up.
+            <br />
+            <em>Ubuntu awaits.</em>
+          </h2>
+
+          <div className="about-text">
+
+            <p className="large-text">
+              Ubuntu is more than just a college fest.
+              It is a vibrant celebration where students
+              showcase their talents, creativity and abilities.
+            </p>
+
+            <p>
+              The fest encourages teamwork, creativity,
+              communication and management while giving
+              students a break from their regular academic
+              routine.
+            </p>
+
+            <a href="#events">
+              ENTER THE CARNIVAL →
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* EVENTS */}
+
+      <section className="events-section" id="events">
+
+        <div className="events-header">
+
+          <div className="section-label">
+            02 — THE ATTRACTIONS
+          </div>
+
+          <h2>
+            Explore the <em>events.</em>
+          </h2>
+
+          <p>
+            Choose your category, pick your event
+            and step into the carnival.
+          </p>
+
+        </div>
+
+        {/* CATEGORY FILTER */}
+
+        <div className="category-filter">
+
+          {categories.map((category) => (
+
+            <button
+              key={category.id}
+              className={
+                selectedCategory === category.id
+                  ? "active"
+                  : ""
+              }
+              onClick={() =>
+                setSelectedCategory(category.id)
+              }
+            >
+              <span>{category.icon}</span>
+              {category.name}
+            </button>
+
+          ))}
+
+        </div>
+
+        {/* DAY FILTER */}
+
+        <div className="day-filter">
+
+          <button
+            className={
+              selectedDay === "all"
+                ? "active"
+                : ""
+            }
+            onClick={() => setSelectedDay("all")}
+          >
+            ALL DAYS
+          </button>
+
+          <button
+            className={
+              selectedDay === "1"
+                ? "active"
+                : ""
+            }
+            onClick={() => setSelectedDay("1")}
+          >
+            DAY 1
+            <small>11 DECEMBER</small>
+          </button>
+
+          <button
+            className={
+              selectedDay === "2"
+                ? "active"
+                : ""
+            }
+            onClick={() => setSelectedDay("2")}
+          >
+            DAY 2
+            <small>12 DECEMBER</small>
+          </button>
+
+        </div>
+
+        {/* EVENT COUNT */}
+
+        <div className="event-results">
+
+          <span>
+            SHOWING {filteredEvents.length} EVENTS
+          </span>
+
+          <span>
+            ✦ ✦ ✦
+          </span>
+
+        </div>
+
+        {/* EVENT CARDS */}
+
+        <div className="event-grid">
+
+          {filteredEvents.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+            />
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* MANIFESTO */}
+
+      <section className="manifesto">
+
+        <div className="quote-mark">“</div>
+
+        <h2>
+          Life is a circus.
+          <br />
+          <em>Make it spectacular.</em>
+        </h2>
+
+        <p>
+          UBUNTU 2026 — THE CAMPUS CARNIVAL
+        </p>
+
+      </section>
+
+      {/* TEAM */}
+
+      <section className="section team" id="team">
+
+        <div className="section-label">
+          03 — THE RINGMASTERS
+        </div>
+
+        <div className="section-heading">
+
+          <h2>
+            Meet the <em>crew.</em>
+          </h2>
+
+          <p>
+            The people behind the curtain,
+            <br />
+            making the magic happen.
+          </p>
+
+        </div>
+
+        <div className="team-grid">
+
+          {[
+            ["Core Member", "Event Coordinator"],
+            ["Core Member", "Marketing Head"],
+            ["Core Member", "Technical Head"],
+            ["Core Member", "Cultural Head"],
+          ].map((member, index) => (
+
+            <div className="team-card" key={index}>
+
+              <div className="team-photo">
+                <span>U</span>
+              </div>
+
+              <div className="team-info">
+                <h3>{member[0]}</h3>
+                <p>{member[1]}</p>
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* REGISTER */}
+
+      <section className="register" id="register">
+
+        <div className="section-label">
+          04 — YOUR TURN
+        </div>
+
+        <h2>
+          Ready to enter
+          <br />
+          <em>the big top?</em>
+        </h2>
+
+        <p>
+          Pick your event, bring your talent and
+          get ready to make some noise.
+        </p>
+
+        <a href="#events" className="primary-button">
+          🎟 REGISTER FOR AN EVENT
+        </a>
+
+      </section>
+
+      {/* FOOTER */}
+
+      <footer id="contact">
+
+        <div className="footer-content">
+
+          <div className="footer-brand">
+
+            <img
+              src="/images/ubuntu-logo.png"
+              alt="Ubuntu"
+            />
+
+            <h3>UBUNTU 2026</h3>
+
+            <p>
+              The Campus Carnival
+              <br />
+              Patkar Varde College
+              <br />
+              Goregaon, Mumbai
+            </p>
+
+          </div>
+
+          <div className="footer-column">
+
+            <strong>QUICK LINKS</strong>
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#events">Events</a>
+            <a href="#team">Team</a>
+
+          </div>
+
+          <div className="footer-column contact-column">
+
+            <strong>CONTACT US</strong>
+
+            <div className="contact-person">
+              <b>Kaushik Desai</b>
+              <span>Event Contact</span>
+            </div>
+
+            <a href="tel:8381035036">
+              📞 +91 83810 35036
+            </a>
+
+            <a href="mailto:ubuntu.pvc@gmail.com">
+              ✉ ubuntu.pvc@gmail.com
+            </a>
+
+            <span className="footer-location">
+              📍 Patkar Varde College
+              <br />
+              Goregaon, Mumbai, Maharashtra
+            </span>
+
+          </div>
+
+        </div>
+
+        <div className="footer-bottom">
+          © 2026 UBUNTU — PATKAR VARDE COLLEGE
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
