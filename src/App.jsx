@@ -1,3 +1,5 @@
+import CommitteePortal from "./components/CommitteePortal";
+import Leaderboard from "./components/Leaderboard";
 import { useEffect, useState } from "react";
 import "./App.css";
 import { events, categories } from "./data/events";
@@ -116,6 +118,13 @@ function EventCard({ event }) {
 }
 
 function App() {
+    if (window.location.pathname.startsWith("/committee")) {
+    return <CommitteePortal />;
+  }
+
+  if (window.location.pathname.startsWith("/leaderboard")) {
+    return <Leaderboard />;
+  }
 
   useEffect(() => {
     return initCarnivalMotion();
@@ -136,6 +145,10 @@ function App() {
 
     return dayMatch && categoryMatch;
   });
+
+  if (window.location.pathname.replace(/\/+$/, "") === "/leaderboard") {
+    return <Leaderboard />;
+  }
 
   return (
     <div className="app">
