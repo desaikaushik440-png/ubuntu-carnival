@@ -2,33 +2,58 @@
 import { useEffect, useState } from "react";
 import "./Leaderboard.css";
 
+function getRankedColleges(colleges, search = "") {
+  const filtered = colleges
+    .filter((college) =>
+      String(college.collegeName || "")
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    )
+    .sort(
+      (a, b) =>
+        Number(b.totalPoints || 0) - Number(a.totalPoints || 0) ||
+        String(a.collegeName).localeCompare(String(b.collegeName))
+    );
+
+  return filtered.map((college, index, array) => {
+    const previous = array[index - 1];
+
+    const rank =
+      index === 0
+        ? 1
+        : Number(college.totalPoints || 0) ===
+            Number(previous.totalPoints || 0)
+          ? previous.rank
+          : index + 1;
+
+    return { ...college, rank };
+  });
+}
+
 export default function Leaderboard() {
   const [colleges, setColleges] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
-  const [token, setToken] = useState(
-    () => localStorage.getItem("ubuntu-leaderboard-token") || ""
-  );
-  const [password, setPassword] = useState("");
-  const [editor, setEditor] = useState(false);
-  const [form, setForm] = useState({
-    collegeName: "",
-    registrationPoints: 0,
-    verifiedEventPoints: 0,
-    penaltyPoints: 0,
-    notes: ""
-  });
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   async function loadScores() {
     try {
-      const response = await fetch("/api/leaderboard");
+      const response = await fetch("/api/leaderboard", {
+        cache: "no-store",
+      });
+
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not load scores");
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load standings.");
+      }
+
       setColleges(result.colleges || []);
+      setLastUpdated(new Date());
       setError("");
-    } catch (e) {
-      setError(e.message);
+    } catch (err) {
+      setError(err.message || "Unable to load standings.");
     } finally {
       setLoading(false);
     }
@@ -36,229 +61,260 @@ export default function Leaderboard() {
 
   useEffect(() => {
     loadScores();
-    const timer = setInterval(loadScores, 30000);
-    return () => clearInterval(timer);
+
+    const timer = window.setInterval(loadScores, 30000);
+
+    return () => window.clearInterval(timer);
   }, []);
 
-  async function login(e) {
-    e.preventDefault();
-    const response = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password })
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error || "Login failed");
-      return;
-    }
-    localStorage.setItem("ubuntu-leaderboard-token", result.token);
-    setToken(result.token);
-    setEditor(true);
-    setPassword("");
-    setError("");
-  }
+  const ranked = getRankedColleges(colleges, search);
 
-  async function saveScore(e) {
-    e.preventDefault();
-    const response = await fetch("/api/leaderboard", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        ...form,
-        registrationPoints: Number(form.registrationPoints),
-        verifiedEventPoints: Number(form.verifiedEventPoints),
-        penaltyPoints: Number(form.penaltyPoints)
-      })
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error || "Unable to save score");
-      return;
-    }
-    setForm({
-      collegeName: "",
-      registrationPoints: 0,
-      verifiedEventPoints: 0,
-      penaltyPoints: 0,
-      notes: ""
-    });
-    await loadScores();
-  }
+  const firstPlace = ranked.find((college) => college.rank === 1);
+  const secondPlace = ranked.find((college) => college.rank === 2);
+  const thirdPlace = ranked.find((college) => college.rank === 3);
 
-  const ranked = colleges
-    .filter(c => c.collegeName.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) => b.totalPoints - a.totalPoints);
-
-  const podium = ranked.slice(0, 3);
+  const podium = [
+    { college: secondPlace, rank: 2, position: "p2", label: "RUNNER-UP" },
+    { college: firstPlace, rank: 1, position: "p1", label: "CHAMPION" },
+    { college: thirdPlace, rank: 3, position: "p3", label: "THIRD PLACE" },
+  ];
 
   return (
     <main className="leaderboard">
       <header className="lb-header">
-        <a href="/" className="lb-logo">UBUNTU <span>26</span></a>
+        <a href="/" className="lb-logo" aria-label="Ubuntu Carnival home">
+          UBUNTU <span>26</span>
+        </a>
+
         <div className="lb-actions">
-          <span className="lb-live">● LIVE STANDINGS</span>
-          <button onClick={loadScores}>↻ Refresh</button>
-         <a href="/committee" className="lb-committee-link">
-  Committee Portal ↗
-</a>
-          {editor === "login" && (
-            <form onSubmit={login} className="lb-login">
-              <input
-                type="password"
-                placeholder="Committee password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-              />
-              <button type="submit">Sign in</button>
-            </form>
-          )}
-          {editor === true && (
-            <button onClick={() => {
-              localStorage.removeItem("ubuntu-leaderboard-token");
-              setToken("");
-              setEditor(false);
-            }}>Exit editor</button>
-          )}
+          <span className="lb-live">
+            <span className="lb-live-dot" />
+            LIVE STANDINGS
+          </span>
+
+          <button
+            type="button"
+            className="lb-refresh"
+            onClick={loadScores}
+            disabled={loading}
+          >
+            {loading ? "Loading..." : "↻ Refresh"}
+          </button>
         </div>
       </header>
 
       <section className="lb-hero">
-        <p>11 — 12 DECEMBER 2026 · PATKAR VARDE COLLEGE</p>
-        <h1>THE COLLEGE<br /><em>SHOWDOWN.</em></h1>
-        <p>Every performance counts. Every point matters.</p>
+        <div className="lb-hero-glow" />
+
+        <p className="lb-eyebrow">
+          11 — 12 DECEMBER 2026 <span>·</span> PATKAR VARDE COLLEGE
+        </p>
+
+        <h1>
+          THE COLLEGE
+          <br />
+          <em>SHOWDOWN.</em>
+        </h1>
+
+        <p className="lb-hero-subtitle">
+          Every performance counts. Every point matters.
+        </p>
+
+        <div className="lb-hero-bottom">
+          <span>INTER-COLLEGE CHAMPIONSHIP</span>
+          <span>THE RACE IS ON ↘</span>
+        </div>
       </section>
 
-      {error && <p className="lb-error">{error}</p>}
-
-      <section className="lb-section">
-        <div className="lb-title">
-          <div>
-            <small>THE CONTENDERS</small>
-            <h2>THE PODIUM</h2>
-          </div>
-          <strong>{colleges.length} COLLEGES</strong>
+      {error && (
+        <div className="lb-error" role="alert">
+          <span>{error}</span>
+          <button type="button" onClick={loadScores}>
+            Try again
+          </button>
         </div>
+      )}
+
+      <section className="lb-section lb-podium-section">
+        <div className="lb-section-heading">
+          <div>
+            <span className="lb-section-kicker">THE CONTENDERS</span>
+            <h2>THE PODIUM</h2>
+            <p className="lb-section-description">
+              The colleges leading the showdown.
+            </p>
+          </div>
+
+          <div className="lb-college-count">
+            <strong>{colleges.length.toString().padStart(2, "0")}</strong>
+            <span>COLLEGES</span>
+          </div>
+        </div>
+
         <div className="lb-podium">
-          {[podium[1], podium[0], podium[2]].map((college, i) => (
-            <article className={`lb-podium-card p${[2, 1, 3][i]}`} key={i}>
-              <small>RANK 0{[2, 1, 3][i]}</small>
-              <h3>{college?.collegeName || "Awaiting contender"}</h3>
-              <strong>
-  {["2nd PLACE", "1st PLACE", "3rd PLACE"][i]}
-</strong>
-              <span>COLLEGE RANKING</span>
+          {podium.map(({ college, rank, position, label }) => (
+            <article
+              className={`lb-podium-card ${position}`}
+              key={rank}
+            >
+              <div className="lb-podium-topline">
+                <span>RANK {String(rank).padStart(2, "0")}</span>
+                <span className="lb-medal">
+                  {rank === 1 ? "✦" : rank === 2 ? "◆" : "◇"}
+                </span>
+              </div>
+
+              <div className="lb-podium-content">
+                <span className="lb-podium-label">{label}</span>
+
+                <h3>
+                  {college?.collegeName || "Awaiting contender"}
+                </h3>
+
+                <p>
+                  {college
+                    ? "Currently on the leaderboard"
+                    : "Your college could be next"}
+                </p>
+              </div>
+
+              <div className="lb-podium-base">
+                <span>UBUNTU CARNIVAL 2026</span>
+                <span>{String(rank).padStart(2, "0")}</span>
+              </div>
             </article>
           ))}
         </div>
+
+        {ranked.length > 0 && (
+          <p className="lb-tie-note">
+            Colleges with equal scores share the same rank.
+          </p>
+        )}
       </section>
 
-      <section className="lb-section">
-        <div className="lb-title">
+      <section className="lb-section lb-standings-section">
+        <div className="lb-section-heading lb-standings-heading">
           <div>
-            <small>OFFICIAL RESULTS</small>
-            <h2>FULL STANDINGS</h2>
+            <span className="lb-section-kicker">OFFICIAL RESULTS</span>
+            <h2>THE STANDINGS</h2>
+            <p className="lb-section-description">
+              Follow your college's position in the competition.
+            </p>
           </div>
-          <input
-            placeholder="Search college..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
+
+          <label className="lb-search">
+            <span className="lb-search-icon">⌕</span>
+            <input
+              type="search"
+              placeholder="Search your college..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              aria-label="Search colleges"
+            />
+          </label>
         </div>
 
         <div className="lb-table-wrap">
-          <table>
+          <table className="lb-standings-table">
             <thead>
               <tr>
-                <th>RANK</th>
-                <th>COLLEGE</th>
-                <th>REGISTRATION</th>
-                <th>EVENT POINTS</th>
-                <th>PENALTIES</th>
-                <th>TOTAL</th>
-                {editor === true && <th>EDIT</th>}
+                <th scope="col">RANK</th>
+                <th scope="col">COLLEGE</th>
+                <th scope="col">POSITION</th>
               </tr>
             </thead>
+
             <tbody>
-              {ranked.map((c, i) => (
-                <tr key={c.collegeName}>
-                  <td>{String(i + 1).padStart(2, "0")}</td>
-                  <td>{c.collegeName}</td>
-                  <td>{c.registrationPoints}</td>
-                  <td>{c.verifiedEventPoints}</td>
-                  <td>{c.penaltyPoints}</td>
-                  <td className="lb-total">{c.totalPoints.toLocaleString("en-IN")}</td>
-                  {editor === true && (
-                    <td>
-                      <button onClick={() => setForm({
-                        collegeName: c.collegeName,
-                        registrationPoints: c.registrationPoints,
-                        verifiedEventPoints: c.verifiedEventPoints,
-                        penaltyPoints: c.penaltyPoints,
-                        notes: c.notes || ""
-                      })}>Select</button>
-                    </td>
-                  )}
+              {ranked.map((college) => (
+                <tr
+                  key={college.collegeName}
+                  className={college.rank === 1 ? "lb-first-place-row" : ""}
+                >
+                  <td>
+                    <span className="lb-rank-number">
+                      {String(college.rank).padStart(2, "0")}
+                    </span>
+                  </td>
+
+                  <td className="lb-college-name">
+                    {college.collegeName}
+                  </td>
+
+                  <td>
+                    <span
+                      className={`lb-position-tag ${
+                        college.rank === 1
+                          ? "is-first"
+                          : college.rank <= 3
+                            ? "is-podium"
+                            : ""
+                      }`}
+                    >
+                      {college.rank === 1
+                        ? "LEADING"
+                        : college.rank === 2
+                          ? "RUNNER-UP"
+                          : college.rank === 3
+                            ? "TOP THREE"
+                            : "CONTENDER"}
+                    </span>
+                  </td>
                 </tr>
               ))}
+
               {!ranked.length && (
                 <tr>
-                  <td colSpan={editor === true ? 7 : 6}>
-                    {loading ? "Loading scores..." : "No college scores have been added yet."}
+                  <td colSpan={3} className="lb-empty">
+                    {loading
+                      ? "Loading the standings..."
+                      : search
+                        ? "No colleges match your search."
+                        : "The standings are waiting for their first contenders."}
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
-      </section>
 
-      {editor === true && (
-        <section className="lb-section">
-          <div className="lb-title">
-            <div><small>COMMITTEE ONLY</small><h2>VERIFY SCORES</h2></div>
-          </div>
-          <form className="lb-score-form" onSubmit={saveScore}>
-            <label>College name
-              <input required value={form.collegeName}
-                onChange={e => setForm({...form, collegeName: e.target.value})} />
-            </label>
-            <label>Registration points
-              <input type="number" required value={form.registrationPoints}
-                onChange={e => setForm({...form, registrationPoints: e.target.value})} />
-            </label>
-            <label>Verified event points
-              <input type="number" required value={form.verifiedEventPoints}
-                onChange={e => setForm({...form, verifiedEventPoints: e.target.value})} />
-            </label>
-            <label>Penalty points (negative)
-              <input type="number" required value={form.penaltyPoints}
-                onChange={e => setForm({...form, penaltyPoints: e.target.value})} />
-            </label>
-            <label>Verification notes
-              <input value={form.notes}
-                onChange={e => setForm({...form, notes: e.target.value})} />
-            </label>
-            <button type="submit">Save verified score ↗</button>
-          </form>
-        </section>
-      )}
-
-      <section className="lb-section lb-rules">
-        <small>THE OFFICIAL RULEBOOK</small>
-        <h2>HOW POINTS WORK</h2>
-        <div className="lb-rule-grid">
-          <article><h3>Registration</h3><p>Flagship: 500 / 400</p><p>Large: 300 / 100</p><p>Small: 200 / 50</p><small>Pre-registration / OTSC</small></article>
-          <article><h3>Podium</h3><p>Flagship: 2000 / 1600 / 1200</p><p>Large: 1000 / 800 / 600</p><p>Small: 500 / 400 / 300</p><small>1st / 2nd / 3rd</small></article>
-          <article><h3>Penalties</h3><p>NPOOR: -500 / -400 / -100</p><p>NPAR: -700 / -450 / -200</p><p>NPOQ: -1000 / -600 / -300</p><small>Flagship / Large / Small</small></article>
+        <div className="lb-table-footer">
+          <span>RANKINGS UPDATE AUTOMATICALLY</span>
+          <span>
+            {lastUpdated
+              ? `LAST UPDATED ${lastUpdated.toLocaleTimeString("en-IN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}`
+              : "WAITING FOR DATA"}
+          </span>
         </div>
       </section>
 
-      <footer className="lb-footer">UBUNTU CARNIVAL 2026 · THE SHOW MUST GO ON</footer>
+      <section className="lb-closing">
+        <span className="lb-section-kicker">ONE CAMPUS. MANY CONTENDERS.</span>
+        <h2>
+          MAKE YOUR
+          <br />
+          <em>COLLEGE COUNT.</em>
+        </h2>
+        <p>The competition is on. The next name on the podium could be yours.</p>
+      </section>
+
+      <footer className="lb-footer">
+        <a href="/" className="lb-logo">
+          UBUNTU <span>26</span>
+        </a>
+
+        <p>UBUNTU CARNIVAL 2026 · THE SHOW MUST GO ON</p>
+
+        <a href="#top" onClick={(event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}>
+          BACK TO TOP ↑
+        </a>
+      </footer>
     </main>
   );
 }
