@@ -598,13 +598,8 @@ function App() {
               image: null,
             },
             {
-              name: "Social Media Team",
-              role: "Team Social Media",
-              image: null,
-            },
-            {
-              name: "Culture Team",
-              role: "Team Culture",
+              name: "Registration Team",
+              role: "Team Registration",
               image: null,
             },
             {
@@ -613,18 +608,23 @@ function App() {
               image: null,
             },
             {
-              name: "PR Team",
-              role: "Team PR",
-              image: null,
-            },
-            {
               name: "Marketing Team",
               role: "Team Marketing",
               image: null,
             },
             {
-              name: "Hospitality Team",
-              role: "Team Hospitality",
+              name: "Social Media Team",
+              role: "Team Social Media",
+              image: null,
+            },
+            {
+              name: "Photography Team",
+              role: "Team Photography",
+              image: null,
+            },
+            {
+              name: "Cultural Team",
+              role: "Team Culture",
               image: null,
             },
             {
@@ -633,30 +633,20 @@ function App() {
               image: null,
             },
             {
-              name: "Registration Team",
-              role: "Team Registration",
-              image: null,
-            },,
-
-            {
-
               name: "Accounts Team",
-
               role: "Team Accounts",
-
               image: null,
-
             },
-
             {
-
-              name: "Photography Team",
-
-              role: "Team Photography",
-
+              name: "Hospitality Team",
+              role: "Team Hospitality",
               image: null,
-
-            }
+            },
+            {
+              name: "PR Team",
+              role: "Team PR",
+              image: null,
+            },
           ].map((member, index) => (
 
             <article className="carnival-member-card" key={`${member.role}-${index}`}>
