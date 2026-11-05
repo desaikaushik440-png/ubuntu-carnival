@@ -553,17 +553,15 @@ function App() {
 
         <div className="carnival-team-heading">
           <div className="section-label">
-            03 — THE RINGMASTERS
+            03 — THE PEOPLE BEHIND THE SPECTACLE
           </div>
 
           <h2>
-            Meet the <em>crew.</em>
+            THE RINGMASTERS
           </h2>
 
-          <p>
-            The people behind the curtain,
-            <br />
-            making the magic happen.
+          <p className="ringmasters-subtitle">
+            Every spectacle has its masterminds.
           </p>
 
           <div className="carnival-heading-rule">
@@ -580,20 +578,85 @@ function App() {
               image: "/Core/President/KAUSHIK.jpeg",
             },
             {
+              name: "Vice President",
+              role: "Vice President",
+              image: null,
+            },
+            {
               name: "Shankar",
               role: "CL",
               image: "/Core/CL/Sankar.jpeg",
             },
             {
-              name: "Core Member",
-              role: "Technical Head",
+              name: "Assistant CL",
+              role: "ACL",
               image: null,
             },
             {
-              name: "Core Member",
-              role: "Cultural Head",
+              name: "Creative Team",
+              role: "Team Creative",
               image: null,
             },
+            {
+              name: "Social Media Team",
+              role: "Team Social Media",
+              image: null,
+            },
+            {
+              name: "Culture Team",
+              role: "Team Culture",
+              image: null,
+            },
+            {
+              name: "Events Team",
+              role: "Team Events",
+              image: null,
+            },
+            {
+              name: "PR Team",
+              role: "Team PR",
+              image: null,
+            },
+            {
+              name: "Marketing Team",
+              role: "Team Marketing",
+              image: null,
+            },
+            {
+              name: "Hospitality Team",
+              role: "Team Hospitality",
+              image: null,
+            },
+            {
+              name: "Logistics Team",
+              role: "Team Logistics",
+              image: null,
+            },
+            {
+              name: "Registration Team",
+              role: "Team Registration",
+              image: null,
+            },,
+
+            {
+
+              name: "Accounts Team",
+
+              role: "Team Accounts",
+
+              image: null,
+
+            },
+
+            {
+
+              name: "Photography Team",
+
+              role: "Team Photography",
+
+              image: null,
+
+            }
           ].map((member, index) => (
 
             <article className="carnival-member-card" key={`${member.role}-${index}`}>
