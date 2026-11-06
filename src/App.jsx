@@ -109,9 +109,14 @@ function EventCard({ event }) {
 
       </div>
 
-      <a href="#register" className="event-register">
-        REGISTER →
-      </a>
+      <a
+    href={event.id === "bgmi" ? "https://forms.gle/5xWkyvibbjgMP97h9" : "https://forms.gle/XcaLLtaYtQVFYPNC7"}
+    className="event-register"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    REGISTER →
+  </a>
 
     </article>
   );
@@ -575,77 +580,77 @@ function App() {
             {
               name: "Kaushik Desai",
               role: "President",
-              image: "/Core/President/KAUSHIK.jpeg",
+              image: "/Core/SHOOT/President.jpeg",
             },
             {
               name: "Vice President",
               role: "Vice President",
-              image: null,
+              image: "/Core/SHOOT/VP.png",
             },
             {
               name: "Shankar",
               role: "CL",
-              image: "/Core/CL/Sankar.jpeg",
+              image: "/Core/SHOOT/Cl.png",
             },
             {
               name: "Assistant CL",
               role: "ACL",
-              image: null,
+              image: "/Core/SHOOT/ACL.png",
             },
             {
               name: "Creative Team",
               role: "Team Creative",
-              image: null,
+              image: "/Core/SHOOT/Creatives.png",
             },
             {
               name: "Registration Team",
               role: "Team Registration",
-              image: null,
+              image: "/Core/SHOOT/REGI%20head.png",
             },
             {
               name: "Events Team",
               role: "Team Events",
-              image: null,
+              image: "/Core/SHOOT/Events.png",
             },
             {
               name: "Marketing Team",
               role: "Team Marketing",
-              image: null,
+              image: "/Core/SHOOT/Marketing.png",
             },
             {
               name: "Social Media Team",
               role: "Team Social Media",
-              image: null,
+              image: "/Core/SHOOT/SM%20head.png",
             },
             {
               name: "Photography Team",
               role: "Team Photography",
-              image: null,
+              image: "/Core/SHOOT/Photography.png",
             },
             {
               name: "Cultural Team",
               role: "Team Culture",
-              image: null,
+              image: "/Core/SHOOT/Cultural.png",
             },
             {
               name: "Logistics Team",
               role: "Team Logistics",
-              image: null,
+              image: "/Core/SHOOT/Logi%20.png",
             },
             {
               name: "Accounts Team",
               role: "Team Accounts",
-              image: null,
+              image: "/Core/SHOOT/Accounts.png",
             },
             {
               name: "Hospitality Team",
               role: "Team Hospitality",
-              image: null,
+              image: "/Core/SHOOT/HM.png",
             },
             {
               name: "PR Team",
               role: "Team PR",
-              image: null,
+              image: "/Core/SHOOT/PR.png",
             },
           ].map((member, index) => (
 
