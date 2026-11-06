@@ -18342,3 +18342,16 @@ section.section.about.about-carnival-scene .about-text {
 .carnival-team-heading .carnival-heading-rule span {
   color: #63F5B4 !important;
 }
+
+
+/* Preserve every member in the Creative Team group photograph */
+.carnival-member-card:nth-child(5) .carnival-member-photo img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  background: #fff;
+}
+
+.carnival-member-card:nth-child(5):hover .carnival-member-photo img {
+  transform: none !important;
+}
