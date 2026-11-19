@@ -18553,3 +18553,39 @@ section.section.about.about-carnival-scene .about-text {
     object-fit: contain !important;
   }
 }
+
+/* SHOW COMPLETE NAMED TEAM PHOTOS — CARDS 05 TO 15 */
+.carnival-member-card:nth-child(n+5) .carnival-member-photo {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}
+
+.carnival-member-card:nth-child(n+5) .carnival-member-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+.carnival-member-card:nth-child(n+5):hover .carnival-member-photo img {
+  transform: none !important;
+}
+
+/* Mobile: preserve the complete photo and its name labels */
+@media (max-width: 520px) {
+  .carnival-member-card:nth-child(n+5) .carnival-member-photo {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .carnival-member-card:nth-child(n+5) .carnival-member-photo img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
