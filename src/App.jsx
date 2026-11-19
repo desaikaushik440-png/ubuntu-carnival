@@ -600,57 +600,57 @@ function App() {
             {
               name: "Creative Team",
               role: "Team Creative",
-              image: "/Core/SHOOT/Creatives.webp",
+              image: "/Core/MEMBERS/Creatives.png",
             },
             {
               name: "Registration Team",
               role: "Team Registration",
-              image: "/Core/SHOOT/REGI%20head.webp",
+              image: "/Core/MEMBERS/Regi.png",
             },
             {
               name: "Events Team",
               role: "Team Events",
-              image: "/Core/SHOOT/Events.webp",
+              image: "/Core/MEMBERS/Event.png",
             },
             {
               name: "Marketing Team",
               role: "Team Marketing",
-              image: "/Core/SHOOT/Marketing.webp",
+              image: "/Core/MEMBERS/Marketing.png",
             },
             {
               name: "Social Media Team",
               role: "Team Social Media",
-              image: "/Core/SHOOT/SM%20head.webp",
+              image: "/Core/MEMBERS/SM.png",
             },
             {
               name: "Photography Team",
               role: "Team Photography",
-              image: "/Core/SHOOT/Photography.webp",
+              image: "/Core/MEMBERS/Photo.png",
             },
             {
               name: "Cultural Team",
               role: "Team Culture",
-              image: "/Core/SHOOT/Cultural.webp",
+              image: "/Core/MEMBERS/Dance.jpeg",
             },
             {
               name: "Logistics Team",
               role: "Team Logistics",
-              image: "/Core/SHOOT/Logi%20.webp",
+              image: "/Core/MEMBERS/Logi.png",
             },
             {
               name: "Accounts Team",
               role: "Team Accounts",
-              image: "/Core/SHOOT/Accounts.webp",
+              image: "/Core/MEMBERS/Acc.png",
             },
             {
               name: "Hospitality Team",
               role: "Team Hospitality",
-              image: "/Core/SHOOT/HM.webp",
+              image: "/Core/MEMBERS/HM.png",
             },
             {
               name: "PR Team",
               role: "Team PR",
-              image: "/Core/SHOOT/PR.webp",
+              image: "/Core/MEMBERS/PR.png",
             },
           ].map((member, index) => (
 
