@@ -18505,3 +18505,15 @@ section.section.about.about-carnival-scene .about-text {
     transform: none !important;
   }
 }
+
+/* MOBILE ONLY — TEAM POSITION LABELS */
+@media (max-width: 520px) {
+  .carnival-member-nameplate p {
+    font-size: clamp(16px, 4.2vw, 19px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.5 !important;
+    margin-top: 10px !important;
+    margin-bottom: 12px !important;
+  }
+}
