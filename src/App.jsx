@@ -583,17 +583,17 @@ function App() {
               image: "/Core/SHOOT/President.jpeg",
             },
             {
-              name: "Vice President",
+              name: "Yash Shinde",
               role: "Vice President",
               image: "/Core/SHOOT/VP.webp",
             },
             {
-              name: "Shankar",
+              name: "Shankar Lohatkar",
               role: "CL",
               image: "/Core/SHOOT/Cl.webp",
             },
             {
-              name: "Assistant CL",
+              name: "Priya Shukla",
               role: "ACL",
               image: "/Core/SHOOT/ACL.webp",
             },
