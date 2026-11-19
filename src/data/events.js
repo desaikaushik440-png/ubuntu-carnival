@@ -76,8 +76,8 @@ export const events = [
   },
   {
     "id": "mr-ms-ubuntu",
-    "day": 1,
-    "date": "11 December",
+    "day": 2,
+    "date": "12 December",
     "category": "performing-arts",
     "categoryName": "Performing Arts",
     "icon": "🎭",
@@ -139,7 +139,7 @@ export const events = [
     "icon": "🎮",
     "name": "BGMI",
     "subtitle": "Lobby Ke Legends",
-    "price": "₹300",
+    "price": "₹400",
     "type": "FLAGSHIP",
     "scale": "Flagship",
     "venue": "Room No 41A"
@@ -300,8 +300,8 @@ export const events = [
   },
   {
     "id": "fashion-show",
-    "day": 2,
-    "date": "12 December",
+    "day": 1,
+    "date": "11 December",
     "category": "performing-arts",
     "categoryName": "Performing Arts",
     "icon": "🎭",

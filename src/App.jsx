@@ -198,7 +198,7 @@ function App() {
         <a href="#home" className="navbar-brand">
 
           <img
-            src="/images/ubuntu-logo.png"
+            src="/images/ubuntu-logo.webp"
             alt="Ubuntu"
           />
 
@@ -294,7 +294,7 @@ function App() {
       <div className="logo-halo"></div>
 
       <img
-        src="/images/ubuntu-logo.png"
+        src="/images/ubuntu-logo.webp"
         alt="Ubuntu Carnival"
         className="cinematic-ubuntu-logo"
       />
@@ -307,7 +307,7 @@ function App() {
     <h1 className="cinematic-title campus-sign-heading">
   <img
     className="campus-carnival-sign"
-    src="/images/CAMPUS-transparent.png"
+    src="/images/CAMPUS-transparent.webp"
     alt="Campus Carnival"
   />
 </h1>
@@ -523,7 +523,7 @@ function App() {
 
         <div className="event-grid">
 
-          {filteredEvents.map((event) => (
+          {[...filteredEvents].sort((a, b) => Number(a.day) - Number(b.day)).map((event) => (
             <EventCard
               key={event.id}
               event={event}
@@ -585,72 +585,72 @@ function App() {
             {
               name: "Vice President",
               role: "Vice President",
-              image: "/Core/SHOOT/VP.png",
+              image: "/Core/SHOOT/VP.webp",
             },
             {
               name: "Shankar",
               role: "CL",
-              image: "/Core/SHOOT/Cl.png",
+              image: "/Core/SHOOT/Cl.webp",
             },
             {
               name: "Assistant CL",
               role: "ACL",
-              image: "/Core/SHOOT/ACL.png",
+              image: "/Core/SHOOT/ACL.webp",
             },
             {
               name: "Creative Team",
               role: "Team Creative",
-              image: "/Core/SHOOT/Creatives.png",
+              image: "/Core/SHOOT/Creatives.webp",
             },
             {
               name: "Registration Team",
               role: "Team Registration",
-              image: "/Core/SHOOT/REGI%20head.png",
+              image: "/Core/SHOOT/REGI%20head.webp",
             },
             {
               name: "Events Team",
               role: "Team Events",
-              image: "/Core/SHOOT/Events.png",
+              image: "/Core/SHOOT/Events.webp",
             },
             {
               name: "Marketing Team",
               role: "Team Marketing",
-              image: "/Core/SHOOT/Marketing.png",
+              image: "/Core/SHOOT/Marketing.webp",
             },
             {
               name: "Social Media Team",
               role: "Team Social Media",
-              image: "/Core/SHOOT/SM%20head.png",
+              image: "/Core/SHOOT/SM%20head.webp",
             },
             {
               name: "Photography Team",
               role: "Team Photography",
-              image: "/Core/SHOOT/Photography.png",
+              image: "/Core/SHOOT/Photography.webp",
             },
             {
               name: "Cultural Team",
               role: "Team Culture",
-              image: "/Core/SHOOT/Cultural.png",
+              image: "/Core/SHOOT/Cultural.webp",
             },
             {
               name: "Logistics Team",
               role: "Team Logistics",
-              image: "/Core/SHOOT/Logi%20.png",
+              image: "/Core/SHOOT/Logi%20.webp",
             },
             {
               name: "Accounts Team",
               role: "Team Accounts",
-              image: "/Core/SHOOT/Accounts.png",
+              image: "/Core/SHOOT/Accounts.webp",
             },
             {
               name: "Hospitality Team",
               role: "Team Hospitality",
-              image: "/Core/SHOOT/HM.png",
+              image: "/Core/SHOOT/HM.webp",
             },
             {
               name: "PR Team",
               role: "Team PR",
-              image: "/Core/SHOOT/PR.png",
+              image: "/Core/SHOOT/PR.webp",
             },
           ].map((member, index) => (
 
@@ -691,6 +691,28 @@ function App() {
           ))}
 
         </div>
+
+
+        {/* SPECIAL CONTRIBUTORS */}
+        <section className="special-contributors">
+          <div className="special-contributors-photo">
+            <img
+              src="/images/special-contributors.png"
+              alt="Special Contributors of UBUNTU"
+              loading="lazy"
+            />
+          </div>
+          <div className="special-contributors-content">
+            <span>✦ BEHIND THE SPECTACLE ✦</span>
+            <h2>SPECIAL CONTRIBUTORS</h2>
+            <p>
+              Behind every unforgettable moment at UBUNTU is a team
+              of passionate contributors. Through their dedication,
+              creativity and teamwork, they bring the campus carnival
+              to life.
+            </p>
+          </div>
+        </section>
 
         <div className="carnival-team-footer">
           <span>✦</span>
@@ -734,7 +756,7 @@ function App() {
           <div className="footer-brand">
 
             <img
-              src="/images/ubuntu-logo.png"
+              src="/images/ubuntu-logo.webp"
               alt="Ubuntu"
             />
 

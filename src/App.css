@@ -16021,7 +16021,7 @@ body {
       rgba(35, 4, 5, 0.20) 42%,
       rgba(20, 2, 3, 0.60) 100%
     ),
-    url("/images/Main-optimized.jpg") center center / cover no-repeat,
+    url("/images/Main-optimized.webp") center center / cover no-repeat,
     #260608;
 }
 
@@ -16144,7 +16144,7 @@ body {
       rgba(25, 3, 5, 0.12) 40%,
       rgba(20, 2, 3, 0.36) 100%
     ),
-    url("/images/Main-optimized.jpg") !important;
+    url("/images/Main-optimized.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -16197,7 +16197,7 @@ body {
 /* ===== FORCE REAL CARNIVAL BACKGROUND ===== */
 
 .hero {
-  background: #210507 url("/images/Main-optimized.jpg") center center / cover no-repeat !important;
+  background: #210507 url("/images/Main-optimized.webp") center center / cover no-repeat !important;
   position: relative !important;
   isolation: isolate !important;
   overflow: hidden !important;
@@ -16275,7 +16275,7 @@ body {
       rgba(20, 2, 3, .04) 48%,
       rgba(15, 2, 3, .24) 100%
     ),
-    url("/images/Main-optimized.jpg") !important;
+    url("/images/Main-optimized.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -16860,7 +16860,7 @@ section.section.about.about-carnival-scene .about-text {
       rgba(74, 7, 12, .78) 40%,
       rgba(24, 2, 5, .91)
     ),
-    url("/images/Main-optimized.jpg") center / cover scroll no-repeat !important;
+    url("/images/Main-optimized.webp") center / cover scroll no-repeat !important;
 }
 
 /* Warm theatrical glow behind the content */
@@ -18354,4 +18354,154 @@ section.section.about.about-carnival-scene .about-text {
 
 .carnival-member-card:nth-child(5):hover .carnival-member-photo img {
   transform: none !important;
+}
+
+
+
+/* SPECIAL CONTRIBUTORS — CARNIVAL THEME */
+.special-contributors {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  margin: 65px auto 25px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(25px, 5vw, 65px);
+  padding: clamp(18px, 3vw, 35px);
+  background: linear-gradient(135deg, rgba(64, 9, 13, .96), rgba(24, 3, 7, .98));
+  border: 2px solid #c9943e;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+}
+
+.special-contributors-photo {
+  overflow: hidden;
+  border: 3px solid #d8a94d;
+  box-shadow: 0 0 18px rgba(255, 190, 75, .2);
+}
+
+.special-contributors-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.special-contributors-content {
+  text-align: center;
+  color: #fff0ce;
+}
+
+.special-contributors-content > span {
+  color: #f4c568;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .25em;
+}
+
+.special-contributors-content h2 {
+  color: #ffda91;
+  font-family: inherit;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.2;
+  margin: 18px 0;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .5);
+}
+
+.special-contributors-content p {
+  color: #f1d9b5;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+@media (max-width: 650px) {
+  .special-contributors {
+    grid-template-columns: 1fr;
+    margin: 45px auto 20px;
+  }
+
+  .special-contributors-photo img {
+    min-height: 190px;
+    max-height: 280px;
+  }
+
+  .special-contributors-content p {
+    font-size: 13px;
+  }
+}
+
+
+/* CREATIVE TEAM — LARGE GROUP PHOTO FIX */
+.carnival-member-card:nth-child(5) {
+  grid-column: span 2 !important;
+}
+
+.carnival-member-card:nth-child(5) .carnival-member-photo {
+  height: 440px !important;
+  min-height: 440px !important;
+  background: #1c0307 !important;
+}
+
+.carnival-member-card:nth-child(5) .carnival-member-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+.carnival-member-card:nth-child(5):hover .carnival-member-photo img {
+  transform: none !important;
+}
+
+@media (max-width: 1000px) {
+  .carnival-member-card:nth-child(5) {
+    grid-column: span 2 !important;
+  }
+
+  .carnival-member-card:nth-child(5) .carnival-member-photo {
+    height: 440px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .carnival-member-card:nth-child(5) {
+    grid-column: span 1 !important;
+  }
+
+  .carnival-member-card:nth-child(5) .carnival-member-photo {
+    height: 400px !important;
+    min-height: 400px !important;
+  }
+}
+
+/* MOBILE ONLY — CREATIVE TEAM PHOTO */
+@media (max-width: 520px) {
+  .carnival-member-card:nth-child(5) {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    grid-column: span 1 !important;
+  }
+
+  .carnival-member-card:nth-child(5) .carnival-member-photo {
+    height: auto !important;
+    min-height: 0 !important;
+    background: #1c0307 !important;
+  }
+
+  .carnival-member-card:nth-child(5) .carnival-member-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+  }
 }
