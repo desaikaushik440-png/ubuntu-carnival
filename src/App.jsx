@@ -585,7 +585,7 @@ function App() {
             {
               name: "Yash Shinde",
               role: "Vice President",
-              image: "/Core/MEMBERS/VP(2).jpeg",
+              image: "/Core/SHOOT/VP.png",
             },
             {
               name: "Shankar Lohatkar",
