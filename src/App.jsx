@@ -585,12 +585,12 @@ function App() {
             {
               name: "Yash Shinde",
               role: "Vice President",
-              image: "/Core/SHOOT/VP.webp",
+              image: "/Core/MEMBERS/VP(2).jpeg",
             },
             {
               name: "Shankar Lohatkar",
               role: "CL",
-              image: "/Core/SHOOT/Cl.webp",
+              image: "/Core/MEMBERS/CL(3).png",
             },
             {
               name: "Priya Shukla",
@@ -645,7 +645,7 @@ function App() {
             {
               name: "Hospitality Team",
               role: "Team Hospitality",
-              image: "/Core/MEMBERS/HM.png",
+              image: "/Core/MEMBERS/HM(2).png",
             },
             {
               name: "PR Team",
