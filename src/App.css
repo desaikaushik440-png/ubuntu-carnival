@@ -18600,3 +18600,22 @@ section.section.about.about-carnival-scene .about-text {
   transform: scale(0.80) !important;
 }
 
+
+/* VICE PRESIDENT — FIT PHOTO INSIDE THE PORTRAIT FRAME */
+.carnival-member-card:nth-child(2) .carnival-member-photo {
+  overflow: hidden !important;
+}
+
+.carnival-member-card:nth-child(2) .carnival-member-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform: none !important;
+}
+
+.carnival-member-card:nth-child(2):hover .carnival-member-photo img {
+  transform: none !important;
+}
