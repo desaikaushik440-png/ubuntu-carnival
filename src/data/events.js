@@ -139,7 +139,7 @@ export const events = [
     "icon": "🎮",
     "name": "BGMI",
     "subtitle": "Lobby Ke Legends",
-    "price": "₹400",
+    "price": "₹250",
     "type": "FLAGSHIP",
     "scale": "Flagship",
     "venue": "Room No 41A"
@@ -195,7 +195,7 @@ export const events = [
     "icon": "🏆",
     "name": "Badminton",
     "subtitle": "Smash Mode ON",
-    "price": "₹150",
+    "price": "₹100",
     "type": "FLAGSHIP",
     "scale": "Flagship",
     "venue": "Behind Canteen"
@@ -349,7 +349,7 @@ export const events = [
     "icon": "🎨",
     "name": "Ad-mad",
     "subtitle": "Prompt Pe Power",
-    "price": "₹100",
+    "price": "₹50",
     "type": "LARGE",
     "scale": "Large",
     "venue": "44A"
@@ -391,7 +391,7 @@ export const events = [
     "icon": "🏆",
     "name": "1 v 1 FootBall",
     "subtitle": "Ek Banda, Ek Goal",
-    "price": "₹100",
+    "price": "₹50",
     "type": "FLAGSHIP",
     "scale": "Flagship",
     "venue": "Behind Canteen"
