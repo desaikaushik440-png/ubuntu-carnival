@@ -18589,3 +18589,14 @@ section.section.about.about-carnival-scene .about-text {
     object-fit: contain !important;
   }
 }
+
+/* MATCH VP PORTRAIT SCALE WITH THE OTHER THREE CORE MEMBERS */
+.carnival-member-card:nth-child(2) .carnival-member-photo img {
+  transform: scale(0.80) !important;
+  transform-origin: center center !important;
+}
+
+.carnival-member-card:nth-child(2):hover .carnival-member-photo img {
+  transform: scale(0.80) !important;
+}
+
