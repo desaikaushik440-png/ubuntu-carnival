@@ -151,7 +151,7 @@ export const events = [
     "category": "online-games",
     "categoryName": "Online Games",
     "icon": "🎮",
-    "name": "Among us",
+    "name": "Clash Royale",
     "subtitle": "Sus Hai Bhai!",
     "price": "₹50",
     "type": "SMALL",
